@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="ZeusLLM comparison with Strata and llama.cpp on RTX 3090">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0c142d"/>
+    </linearGradient>
+    <linearGradient id="ccard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121d3d"/>
+      <stop offset="1" stop-color="#0c1631"/>
+    </linearGradient>
+    <linearGradient id="czeus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="cstrata" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="cllama" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <pattern id="cgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#172244" stroke-width="0.6"/>
+    </pattern>
+    <style>
+      .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .mono{font-family:'JetBrains Mono','Cascadia Code','DejaVu Sans Mono',monospace}
+      .h1{font-size:32px;font-weight:800;fill:#f1f5f9}
+      .h2{font-size:17px;font-weight:700;fill:#e2e8f0}
+      .t{font-size:13px;fill:#a9b8d8}
+      .m{font-size:11.5px;fill:#7f93ba}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:1.6px;fill:#38bdf8}
+      .box{fill:url(#ccard);stroke:#24345f;stroke-width:1.4}
+      .lbl{font-size:12.5px;font-weight:600;fill:#dbeafe}
+      .val{font-size:13px;font-weight:700;fill:#f1f5f9}
+      .note{font-size:11px;fill:#7f93ba}
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" rx="18" fill="url(#cbg)"/>
+  <rect width="1200" height="640" rx="18" fill="url(#cgrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="638.5" rx="17.25" fill="none" stroke="#22305a" stroke-width="1.5"/>
+
+  <text class="sans tag" x="48" y="48">COMPARISON · QWEN4-35B-A3B · GSQ-RCO IQ3_XXS · RTX 3090 24 GB</text>
+  <text class="sans h1" x="46" y="86">ZeusLLM · Strata · llama.cpp</text>
+  <text class="sans t" x="48" y="110">Same model and GPU where measured · configuration and measurement conditions differ (see notes)</text>
+
+  <!-- Prefill panel -->
+  <g>
+    <rect class="box" x="46" y="136" width="540" height="258" rx="16"/>
+    <text class="sans h2" x="68" y="168">Prefill · p6500 (7k tokens), tok/s</text>
+    <text class="sans t" x="68" y="190">prompt processing throughput</text>
+
+    <!-- bars scale: 5200 -> 320px width starting x=196 -->
+    <text class="sans lbl" x="184" y="236" text-anchor="end">ZeusLLM</text>
+    <rect x="196" y="220" width="310" height="24" rx="6" fill="url(#czeus)"/>
+    <text class="sans val" x="514" y="237">5.04k</text>
+    <text class="sans lbl" x="184" y="284" text-anchor="end">Strata</text>
+    <rect x="196" y="268" width="286" height="24" rx="6" fill="url(#cstrata)" opacity="0.85"/>
+    <text class="sans val" x="490" y="285">4.65k</text>
+    <text class="sans lbl" x="184" y="332" text-anchor="end">llama.cpp</text>
+    <rect x="196" y="316" width="188" height="24" rx="6" fill="url(#cllama)" opacity="0.85"/>
+    <text class="sans val" x="392" y="333">3.06k</text>
+
+    <text class="sans note" x="68" y="372">ZeusLLM: p6500 1388 ms · DFlash2 off for prefill measurement</text>
+    <text class="sans note" x="68" y="388">Strata: production config on same 3090, 6.48k prompt</text>
+  </g>
+
+  <!-- Decode panel -->
+  <g>
+    <rect class="box" x="614" y="136" width="540" height="258" rx="16"/>
+    <text class="sans h2" x="636" y="168">Decode · p512, tok/s</text>
+    <text class="sans t" x="636" y="190">generation throughput (plain vs speculative)</text>
+
+    <!-- scale: 320 tok/s -> 270px from x=760 -->
+    <text class="sans lbl" x="748" y="236" text-anchor="end">ZeusLLM DFlash2</text>
+    <rect x="760" y="220" width="253" height="24" rx="6" fill="url(#czeus)"/>
+    <text class="sans val" x="1021" y="237">300</text>
+    <text class="sans lbl" x="748" y="284" text-anchor="end">Strata (spec config)</text>
+    <rect x="760" y="268" width="169" height="24" rx="6" fill="url(#cstrata)" opacity="0.85"/>
+    <text class="sans val" x="937" y="285">200</text>
+    <text class="sans lbl" x="748" y="332" text-anchor="end">llama.cpp</text>
+    <rect x="760" y="316" width="100" height="24" rx="6" fill="url(#cllama)" opacity="0.85"/>
+    <text class="sans val" x="868" y="333">119</text>
+    <text class="sans lbl" x="748" y="380" text-anchor="end">ZeusLLM plain</text>
+    <rect x="760" y="364" width="89" height="24" rx="6" fill="#38bdf8" opacity="0.45"/>
+    <text class="sans val" x="857" y="381">106</text>
+  </g>
+
+  <!-- 1M context panel -->
+  <g>
+    <rect class="box" x="46" y="426" width="1108" height="172" rx="16" stroke="#22c55e" stroke-opacity="0.4"/>
+    <text class="sans h2" x="68" y="458">Full context · 1M tokens on a single 24 GB GPU</text>
+
+    <rect x="68" y="474" width="338" height="102" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans lbl" x="86" y="498" fill="#7dd3fc">ZeusLLM</text>
+    <text class="sans note" x="86" y="518">1 048 576 tokens · q8 KV streaming</text>
+    <text class="sans note" x="86" y="536">11.69 GiB pinned host KV · 1.8–2.8 GiB free VRAM</text>
+    <text class="sans note" x="86" y="554">p100k: 3.56k prefill / 96 decode · p6500: 4.6k / 95</text>
+
+    <rect x="430" y="474" width="338" height="102" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans lbl" x="448" y="498" fill="#c4b5fd">Strata</text>
+    <text class="sans note" x="448" y="518">1 048 576 cells · int8 KV + host resident window</text>
+    <text class="sans note" x="448" y="536">documented on 3×V100: 2.9k tok/s (560k new tokens)</text>
+    <text class="sans note" x="448" y="554">110 tok/s decode · 3.09 GiB pinned K/V</text>
+
+    <rect x="792" y="474" width="338" height="102" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans lbl" x="810" y="498" fill="#86efac">llama.cpp</text>
+    <text class="sans note" x="810" y="518">1M not measured in this comparison</text>
+    <text class="sans note" x="810" y="536">fp16 KV at 1M ≈ 40 GiB &gt; 24 GB VRAM</text>
+    <text class="sans note" x="810" y="554">greedy token parity confirmed on same GGUF</text>
+
+    <text class="sans note" x="68" y="600">Notes: ZeusLLM — this repository (DFlash2 m5, streaming q8); Strata — local production config on the same 3090; llama.cpp b308 CUDA defaults.</text>
+    <text class="sans note" x="68" y="616">Strata 1M figures are published for a 3×V100 setup, not a single 3090; llama.cpp 1M was not tested.</text>
+  </g>
+</svg>

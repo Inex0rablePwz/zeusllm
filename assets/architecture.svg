@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="ZeusLLM architecture">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0d1530"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121d3d"/>
+      <stop offset="1" stop-color="#0d1732"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#5f7bb0"/>
+    </marker>
+    <marker id="arrg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/>
+    </marker>
+    <pattern id="agrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#172244" stroke-width="0.6"/>
+    </pattern>
+    <style>
+      .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .mono{font-family:'JetBrains Mono','Cascadia Code','DejaVu Sans Mono',monospace}
+      .h1{font-size:34px;font-weight:800;fill:#f1f5f9}
+      .h2{font-size:17px;font-weight:700;fill:#e2e8f0}
+      .t{font-size:13px;fill:#a9b8d8}
+      .m{font-size:11.5px;fill:#7f93ba}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:1.6px;fill:#38bdf8}
+      .box{fill:url(#card);stroke:#24345f;stroke-width:1.4}
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="18" fill="url(#abg)"/>
+  <rect width="1200" height="760" rx="18" fill="url(#agrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="758.5" rx="17.25" fill="none" stroke="#22305a" stroke-width="1.5"/>
+
+  <text class="sans tag" x="48" y="52">ZEUSLLM · SYSTEM ARCHITECTURE</text>
+  <text class="sans h1" x="46" y="92">Qwen4-35B-A3B on one RTX 3090 24 GB</text>
+  <text class="sans t" x="48" y="120">C++20 / CUDA sm_86 · GGUF in place · 1M context · DFlash2 speculative decode</text>
+
+  <!-- Row 1: model pipeline -->
+  <g>
+    <rect class="box" x="46" y="150" width="196" height="112" rx="14"/>
+    <text class="sans h2" x="64" y="180">GGUF</text>
+    <text class="sans t" x="64" y="203">mmap · shards · KV</text>
+    <text class="sans t" x="64" y="222">IQ3_XXS experts</text>
+    <text class="mono m" x="64" y="245">2 shards · in-place</text>
+
+    <rect class="box" x="274" y="150" width="196" height="112" rx="14"/>
+    <text class="sans h2" x="292" y="180">zeus_core</text>
+    <text class="sans t" x="292" y="203">GGUF reader · BPE</text>
+    <text class="sans t" x="292" y="222">quant decoders</text>
+    <text class="mono m" x="292" y="245">CTest suite</text>
+
+    <rect class="box" x="502" y="150" width="252" height="112" rx="14" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text class="sans h2" x="520" y="180">Qwen4-35B-A3B</text>
+    <text class="sans t" x="520" y="203">30 × GDN · 10 × QSA</text>
+    <text class="sans t" x="520" y="222">hc ×4 · PLE · MoE 256×top-8</text>
+    <text class="mono m" x="520" y="245">+ shared expert · blk.40 MTP</text>
+
+    <rect class="box" x="786" y="150" width="368" height="112" rx="14"/>
+    <text class="sans h2" x="804" y="180">CUDA sm_86 kernels</text>
+    <text class="sans t" x="804" y="203">TMat Q8 · dense dp4a · fp16 TC</text>
+    <text class="sans t" x="804" y="222">fused GDN / HC / QSA / MoE</text>
+    <text class="mono m" x="804" y="245">CUDA graphs · batched verify M≤16</text>
+
+    <path d="M242 206 H266" stroke="#5f7bb0" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M470 206 H494" stroke="#5f7bb0" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M754 206 H778" stroke="#5f7bb0" stroke-width="2" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- QSA detail card -->
+  <g>
+    <rect class="box" x="46" y="300" width="536" height="200" rx="16"/>
+    <text class="sans tag" x="68" y="330">QSA · FULL ATTENTION LAYER</text>
+    <text class="sans t" x="68" y="354">Indexer 4×128 · block = 4 tokens · top-k = 2048 cells (512 blocks)</text>
+
+    <rect x="68" y="372" width="118" height="44" rx="10" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans t" x="127" y="399" text-anchor="middle">indexer q/k</text>
+    <rect x="202" y="372" width="128" height="44" rx="10" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans t" x="266" y="399" text-anchor="middle">pooled keys</text>
+    <rect x="346" y="372" width="208" height="44" rx="10" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans t" x="450" y="392" text-anchor="middle">radix top-2048 cells</text>
+    <text class="sans t" x="450" y="408" text-anchor="middle">+ tail · dense ≤2K</text>
+
+    <path d="M186 394 H194" stroke="#5f7bb0" stroke-width="1.8" marker-end="url(#arr)"/>
+    <path d="M330 394 H338" stroke="#5f7bb0" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <text class="sans t" x="68" y="446">Attention: sparse2 over selected blocks (2 rows / block) + fp16 dense mirror</text>
+    <text class="sans t" x="68" y="468">KV: q8 / q4 (per-32 block) · fp32 for max_ctx ≤ 8192</text>
+    <text class="mono m" x="68" y="487">no mask[8192] limit · GPU selection · graph-capturable step state</text>
+  </g>
+
+  <!-- KV manager card -->
+  <g>
+    <rect class="box" x="618" y="300" width="536" height="200" rx="16" stroke="#22c55e" stroke-opacity="0.45"/>
+    <text class="sans tag" x="640" y="330" fill="#22c55e">KV MANAGER · 1 048 576 CONTEXT</text>
+    <text class="sans t" x="640" y="354">Streaming keeps K/V in pinned host RAM; VRAM holds a resident page pool</text>
+
+    <rect x="640" y="372" width="232" height="58" rx="10" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans t" x="756" y="396" text-anchor="middle">pinned host KV copy</text>
+    <text class="mono m" x="756" y="416" text-anchor="middle">q8/q4 · 11.69 GiB @ 1M · 11 layers</text>
+
+    <rect x="902" y="372" width="232" height="58" rx="10" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans t" x="1018" y="396" text-anchor="middle">VRAM resident slots</text>
+    <text class="mono m" x="1018" y="416" text-anchor="middle">page = 4 tokens · 20480 blocks/layer</text>
+
+    <path d="M872 390 H894" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arrg)"/>
+    <path d="M902 412 H880" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrc)"/>
+
+    <text class="sans t" x="640" y="456">page_table residency map · resolve: epoch → misses → CLOCK → copy</text>
+    <text class="sans t" x="640" y="478">Prefill: staging 1.06 GiB/layer + H2D prefetch on stream2_</text>
+    <text class="mono m" x="640" y="497">write always to host + slot if resident · zero stale slots</text>
+  </g>
+
+  <!-- Decode / DFlash2 card -->
+  <g>
+    <rect class="box" x="46" y="530" width="768" height="182" rx="16" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text class="sans tag" x="68" y="560" fill="#a78bfa">DECODE · DFLASH2 SPECULATIVE VERIFY</text>
+
+    <rect x="68" y="580" width="174" height="68" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans h2" x="155" y="608" text-anchor="middle">DFlash2 drafter</text>
+    <text class="mono m" x="155" y="630" text-anchor="middle">DF2P v1 · 5 layers</text>
+
+    <rect x="286" y="580" width="196" height="68" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans h2" x="384" y="608" text-anchor="middle">selector lattice</text>
+    <text class="mono m" x="384" y="630" text-anchor="middle">top-16 / rank-256</text>
+
+    <rect x="526" y="580" width="262" height="68" rx="12" fill="#0f1b3b" stroke="#2b3d6b"/>
+    <text class="sans h2" x="657" y="608" text-anchor="middle">batched verify M=5</text>
+    <text class="mono m" x="657" y="630" text-anchor="middle">rollback snapshots · CUDA graph</text>
+
+    <path d="M242 614 H278" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr)"/>
+    <path d="M482 614 H518" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <text class="sans t" x="68" y="680">p512: ~300 tok/s (accept 89%, verify 13.3 ms) · long context: 80–120 tok/s</text>
+    <text class="mono m" x="68" y="699">MTP blk.40 fallback for prompts &lt; 128 tokens</text>
+  </g>
+
+  <!-- Results card -->
+  <g>
+    <rect class="box" x="838" y="530" width="316" height="182" rx="16"/>
+    <text class="sans tag" x="860" y="560">MEASURED · RTX 3090 24 GB</text>
+    <text class="sans t" x="860" y="586">Prefill short / medium  <tspan class="mono" fill="#e2e8f0">5.0–5.2k tok/s</tspan></text>
+    <text class="sans t" x="860" y="610">Prefill 1M ctx, p100k    <tspan class="mono" fill="#e2e8f0">3.56k tok/s</tspan></text>
+    <text class="sans t" x="860" y="634">Decode DFlash2 p512      <tspan class="mono" fill="#e2e8f0">295–301 tok/s</tspan></text>
+    <text class="sans t" x="860" y="658">1M ctx memory            <tspan class="mono" fill="#e2e8f0">11.69 GiB host KV</tspan></text>
+    <text class="mono m" x="860" y="688">parity: stream == resident (token ids)</text>
+  </g>
+</svg>

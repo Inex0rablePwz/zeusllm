@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="KV streaming pipeline">
+  <defs>
+    <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0c142d"/>
+    </linearGradient>
+    <linearGradient id="kcard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121d3d"/>
+      <stop offset="1" stop-color="#0c1631"/>
+    </linearGradient>
+    <marker id="ka" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="kg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#22c55e"/>
+    </marker>
+    <marker id="kv" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa"/>
+    </marker>
+    <pattern id="kgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#172244" stroke-width="0.6"/>
+    </pattern>
+    <style>
+      .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .mono{font-family:'JetBrains Mono','Cascadia Code','DejaVu Sans Mono',monospace}
+      .h1{font-size:32px;font-weight:800;fill:#f1f5f9}
+      .h2{font-size:17px;font-weight:700;fill:#e2e8f0}
+      .t{font-size:13px;fill:#a9b8d8}
+      .m{font-size:11.5px;fill:#7f93ba}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:1.6px;fill:#38bdf8}
+      .box{fill:url(#kcard);stroke:#24345f;stroke-width:1.4}
+      .step{font-size:12.5px;fill:#dbeafe}
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="url(#kbg)"/>
+  <rect width="1200" height="620" rx="18" fill="url(#kgrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="618.5" rx="17.25" fill="none" stroke="#22305a" stroke-width="1.5"/>
+
+  <text class="sans tag" x="48" y="50">KV STREAMING · FULL CONTEXT ON 24 GB</text>
+  <text class="sans h1" x="46" y="88">Pinned host KV + resident VRAM page slots + GPU resolve</text>
+  <text class="sans t" x="48" y="114">Page = 4 tokens = one indexer block · q8 (int8 + fp16 scale per 32) or q4 · 11 QSA layers</text>
+
+  <!-- host copy -->
+  <g>
+    <rect class="box" x="46" y="152" width="300" height="230" rx="16"/>
+    <text class="sans h2" x="68" y="184">Pinned host RAM</text>
+    <text class="sans t" x="68" y="208">Authoritative KV copy</text>
+    <text class="mono m" x="68" y="230">11.69 GiB @ 1M ctx (q8)</text>
+    <g transform="translate(68 250)">
+      <rect x="0" y="0" width="256" height="30" rx="7" fill="#0f1b3b" stroke="#2b3d6b"/>
+      <text class="mono m" x="12" y="20" fill="#93c5fd">block 0001</text>
+      <text class="mono m" x="112" y="20">4 cells · K/V</text>
+      <rect x="0" y="38" width="256" height="30" rx="7" fill="#0f1b3b" stroke="#2b3d6b"/>
+      <text class="mono m" x="12" y="58" fill="#93c5fd">block 0002</text>
+      <text class="mono m" x="112" y="58">4 cells · K/V</text>
+      <rect x="0" y="76" width="256" height="30" rx="7" fill="#0f1b3b" stroke="#2b3d6b"/>
+      <text class="mono m" x="12" y="96" fill="#93c5fd">block 0003</text>
+      <text class="mono m" x="112" y="96">4 cells · K/V</text>
+      <text class="mono m" x="12" y="130">… 262 144 blocks (identity layout)</text>
+    </g>
+  </g>
+
+  <!-- resolve -->
+  <g>
+    <rect class="box" x="392" y="152" width="392" height="230" rx="16" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text class="sans h2" x="414" y="184">kv_stream_resolve_kernel</text>
+    <text class="sans t" x="414" y="208">before each QSA attention (single / verify)</text>
+
+    <circle cx="428" cy="242" r="12" fill="#0f1b3b" stroke="#38bdf8"/>
+    <text class="mono m" x="428" y="246" text-anchor="middle" fill="#7dd3fc">1</text>
+    <text class="step" x="450" y="246">epoch mark used slots · claim misses (-1 → -2)</text>
+
+    <circle cx="428" cy="276" r="12" fill="#0f1b3b" stroke="#38bdf8"/>
+    <text class="mono m" x="428" y="280" text-anchor="middle" fill="#7dd3fc">2</text>
+    <text class="step" x="450" y="280">build miss list (atomicAdd, ≤ n_slots)</text>
+
+    <circle cx="428" cy="310" r="12" fill="#0f1b3b" stroke="#38bdf8"/>
+    <text class="mono m" x="428" y="314" text-anchor="middle" fill="#7dd3fc">3</text>
+    <text class="step" x="450" y="314">CLOCK sweep → victim slot not used this call</text>
+
+    <circle cx="428" cy="344" r="12" fill="#0f1b3b" stroke="#38bdf8"/>
+    <text class="mono m" x="428" y="348" text-anchor="middle" fill="#7dd3fc">4</text>
+    <text class="step" x="450" y="348">update page_table: old → −1, new → slot</text>
+
+    <text class="mono m" x="414" y="374" fill="#7f93ba">copy_kernel: host → VRAM slots (zero-copy reads)</text>
+  </g>
+
+  <!-- vram -->
+  <g>
+    <rect class="box" x="818" y="152" width="336" height="230" rx="16" stroke="#22c55e" stroke-opacity="0.5"/>
+    <text class="sans h2" x="840" y="184">VRAM · resident slots</text>
+    <text class="sans t" x="840" y="208">20480 blocks / layer · 0.96 GiB (11 layers)</text>
+    <g transform="translate(840 228)">
+      <rect x="0" y="0" width="292" height="34" rx="8" fill="#0f1b3b" stroke="#2b3d6b"/>
+      <text class="mono m" x="12" y="22">slot 0000</text>
+      <text class="mono m" x="96" y="22">block 4096 · 4 cells</text>
+      <rect x="0" y="42" width="292" height="34" rx="8" fill="#0f1b3b" stroke="#22c55e" stroke-opacity="0.5"/>
+      <text class="mono m" x="12" y="64" fill="#86efac">slot 0001</text>
+      <text class="mono m" x="96" y="64">block 0017 · 4 cells</text>
+      <rect x="0" y="84" width="292" height="34" rx="8" fill="#0f1b3b" stroke="#2b3d6b"/>
+      <text class="mono m" x="12" y="106">slot 0002</text>
+      <text class="mono m" x="96" y="106">block 9001 · 4 cells</text>
+      <text class="mono m" x="0" y="140">page_table: block → slot / −1</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <path d="M346 232 H384" stroke="#22c55e" stroke-width="2" marker-end="url(#kg)"/>
+  <path d="M784 232 H810" stroke="#38bdf8" stroke-width="2" marker-end="url(#ka)"/>
+  <text class="mono m" x="365" y="222" text-anchor="middle" fill="#86efac">copy</text>
+  <text class="mono m" x="797" y="222" text-anchor="middle" fill="#7dd3fc">slot</text>
+
+  <!-- prefill staging card -->
+  <g>
+    <rect class="box" x="46" y="418" width="536" height="162" rx="16" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text class="sans h2" x="68" y="448">Prefill: per-layer staging + prefetch</text>
+    <text class="sans t" x="68" y="472">Staging pool = 1.06 GiB (one layer, full context, identity layout)</text>
+    <text class="sans t" x="68" y="494">H2D prefix copy runs on stream2_ while projections / GDN / MoE compute</text>
+    <text class="sans t" x="68" y="516">Prefetch of next QSA layer starts right after current attention</text>
+    <text class="mono m" x="68" y="548">events: ev_stg_attn_done_ → H2D → ev_stg_ready_ · chunk D2H on main stream</text>
+  </g>
+
+  <!-- write / read card -->
+  <g>
+    <rect class="box" x="618" y="418" width="536" height="162" rx="16"/>
+    <text class="sans h2" x="640" y="448">Write path · read path</text>
+    <text class="sans t" x="640" y="472">Append token: always host copy; also VRAM slot if block is resident</text>
+    <text class="sans t" x="640" y="494">Attention: cells → block = cell &gt;&gt; 2 → page_table[block] → slot row</text>
+    <text class="sans t" x="640" y="516">Tail block and incomplete blocks are handled uniformly by the page table</text>
+    <text class="mono m" x="640" y="548">already-resident blocks stay valid across rollback / new prompts</text>
+  </g>
+</svg>

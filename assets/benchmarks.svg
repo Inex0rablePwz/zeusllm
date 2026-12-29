@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="ZeusLLM benchmarks on RTX 3090">
+  <defs>
+    <linearGradient id="bbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#0c142d"/>
+    </linearGradient>
+    <linearGradient id="bcard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121d3d"/>
+      <stop offset="1" stop-color="#0c1631"/>
+    </linearGradient>
+    <linearGradient id="gdec" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="gpre" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="bgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#172244" stroke-width="0.6"/>
+    </pattern>
+    <style>
+      .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .mono{font-family:'JetBrains Mono','Cascadia Code','DejaVu Sans Mono',monospace}
+      .h1{font-size:32px;font-weight:800;fill:#f1f5f9}
+      .h2{font-size:18px;font-weight:700;fill:#e2e8f0}
+      .t{font-size:13px;fill:#a9b8d8}
+      .m{font-size:11.5px;fill:#7f93ba}
+      .tag{font-size:10.5px;font-weight:700;letter-spacing:1.6px;fill:#38bdf8}
+      .val{font-size:14px;font-weight:700;fill:#e2e8f0}
+      .lbl{font-size:12px;fill:#9fb0d0}
+      .box{fill:url(#bcard);stroke:#24345f;stroke-width:1.4}
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" rx="18" fill="url(#bbg)"/>
+  <rect width="1200" height="560" rx="18" fill="url(#bgrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="558.5" rx="17.25" fill="none" stroke="#22305a" stroke-width="1.5"/>
+
+  <text class="sans tag" x="48" y="48">BENCHMARKS · RTX 3090 24 GB · QWEN4-35B-A3B GSQ-RCO IQ3_XXS</text>
+  <text class="sans h1" x="46" y="86">Decode with DFlash2 and prefill throughput</text>
+  <text class="sans t" x="48" y="110">Greedy · DFlash2 m5 for decode · 1M context uses q8 KV streaming · values vary with prompt</text>
+
+  <!-- left: decode -->
+  <g>
+    <rect class="box" x="46" y="136" width="536" height="382" rx="16"/>
+    <text class="sans h2" x="68" y="168">Decode · DFlash2 m5</text>
+    <text class="sans t" x="68" y="190">token/s (larger is better)</text>
+
+    <!-- grid -->
+    <g stroke="#1c294d" stroke-width="1">
+      <path d="M96 220 H548"/>
+      <path d="M96 278 H548"/>
+      <path d="M96 336 H548"/>
+      <path d="M96 394 H548"/>
+      <path d="M96 452 H548"/>
+    </g>
+    <g class="mono m" fill="#6f84ac" text-anchor="end">
+      <text x="88" y="456">0</text>
+      <text x="88" y="398">100</text>
+      <text x="88" y="340">200</text>
+      <text x="88" y="282">300</text>
+      <text x="88" y="224">400</text>
+    </g>
+
+    <!-- bars: scale 400 -> y 220..452 (232px, 0.58 px per tok/s) -->
+    <!-- p512 300: h=174 y=278 -->
+    <rect x="120" y="278" width="74" height="174" rx="7" fill="url(#gdec)"/>
+    <text class="sans val" x="157" y="270" text-anchor="middle">300</text>
+    <text class="sans lbl" x="157" y="474" text-anchor="middle">p512</text>
+    <!-- p1400 279: h=162 y=290 -->
+    <rect x="228" y="290" width="74" height="162" rx="7" fill="url(#gdec)" opacity="0.92"/>
+    <text class="sans val" x="265" y="282" text-anchor="middle">279</text>
+    <text class="sans lbl" x="265" y="474" text-anchor="middle">p1400</text>
+    <!-- p3300 237: h=137 y=315 -->
+    <rect x="336" y="315" width="74" height="137" rx="7" fill="url(#gdec)" opacity="0.84"/>
+    <text class="sans val" x="373" y="307" text-anchor="middle">237</text>
+    <text class="sans lbl" x="373" y="474" text-anchor="middle">p3300</text>
+    <!-- p6500 227: h=132 y=320 -->
+    <rect x="444" y="320" width="74" height="132" rx="7" fill="url(#gdec)" opacity="0.78"/>
+    <text class="sans val" x="481" y="312" text-anchor="middle">227</text>
+    <text class="sans lbl" x="481" y="474" text-anchor="middle">p6500</text>
+
+    <text class="mono m" x="68" y="502">p512 accept 25/28 (89%) · verify 13.3 ms</text>
+  </g>
+
+  <!-- right: prefill -->
+  <g>
+    <rect class="box" x="618" y="136" width="536" height="382" rx="16"/>
+    <text class="sans h2" x="640" y="168">Prefill · tok/s</text>
+    <text class="sans t" x="640" y="190">short / medium context vs 1M streaming</text>
+
+    <g stroke="#1c294d" stroke-width="1">
+      <path d="M664 220 H1122"/>
+      <path d="M664 278 H1122"/>
+      <path d="M664 336 H1122"/>
+      <path d="M664 394 H1122"/>
+      <path d="M664 452 H1122"/>
+    </g>
+    <g class="mono m" fill="#6f84ac" text-anchor="end">
+      <text x="656" y="456">0</text>
+      <text x="656" y="398">1500</text>
+      <text x="656" y="340">3000</text>
+      <text x="656" y="282">4500</text>
+      <text x="656" y="224">6000</text>
+    </g>
+
+    <!-- scale 6000 -> 232px (0.0387 px/tok); base y=452 -->
+    <!-- short 5000: h=193 y=259 -->
+    <rect x="688" y="259" width="66" height="193" rx="7" fill="url(#gpre)"/>
+    <text class="sans val" x="721" y="251" text-anchor="middle">5.0k</text>
+    <text class="sans lbl" x="721" y="474" text-anchor="middle">short</text>
+    <!-- 1M p6500 4600: h=178 y=274 -->
+    <rect x="780" y="274" width="66" height="178" rx="7" fill="url(#gpre)" opacity="0.9"/>
+    <text class="sans val" x="813" y="266" text-anchor="middle">4.6k</text>
+    <text class="sans lbl" x="813" y="474" text-anchor="middle">1M p6500</text>
+    <!-- 1M p32k 4100: h=159 y=293 -->
+    <rect x="872" y="293" width="66" height="159" rx="7" fill="url(#gpre)" opacity="0.82"/>
+    <text class="sans val" x="905" y="285" text-anchor="middle">4.1k</text>
+    <text class="sans lbl" x="905" y="474" text-anchor="middle">1M p32k</text>
+    <!-- 1M p100k 3560: h=138 y=314 -->
+    <rect x="964" y="314" width="66" height="138" rx="7" fill="url(#gpre)" opacity="0.74"/>
+    <text class="sans val" x="997" y="306" text-anchor="middle">3.56k</text>
+    <text class="sans lbl" x="997" y="474" text-anchor="middle">1M p100k</text>
+    <!-- 1M p300k 2060: h=80 y=372 -->
+    <rect x="1056" y="372" width="66" height="80" rx="7" fill="url(#gpre)" opacity="0.62"/>
+    <text class="sans val" x="1089" y="364" text-anchor="middle">2.06k</text>
+    <text class="sans lbl" x="1089" y="474" text-anchor="middle">1M p300k</text>
+
+    <text class="mono m" x="640" y="502">1M ctx: 11.69 GiB pinned host KV · 1.8–2.8 GiB free VRAM</text>
+  </g>
+</svg>
